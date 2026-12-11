@@ -5,6 +5,14 @@ fn print_result(num: i32) {
 ////////// DO NOT CHANGE ABOVE HERE /////////
 
 // TODO: create `math!()` macro.
+macro_rules! math {
+    ($num1:literal plus $num2:literal) => {
+        $num1 + $num2
+    };
+    (square $num:literal) => {
+        $num * 2
+    };
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 
