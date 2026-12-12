@@ -34,6 +34,11 @@ macro_rules! digit {
 ////////// DO NOT CHANGE ABOVE HERE /////////
 
 // TODO: create `number!()` macro.
+macro_rules! number {
+    ($($a:tt) +) => {
+        concat!($(digit!($a)),+)
+    };
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 
