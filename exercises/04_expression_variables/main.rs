@@ -10,7 +10,7 @@ macro_rules! math {
         $expr1 + $expr2
     };
     (square $expr1:expr) => {
-        $expr1 * 2
+        $expr1 * $expr1
     };
 }
 
