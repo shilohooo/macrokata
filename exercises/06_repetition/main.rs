@@ -5,6 +5,11 @@ fn print_success() {
 ////////// DO NOT CHANGE ABOVE HERE /////////
 
 // TODO: create `if_any!()` macro.
+macro_rules! if_any {
+    ($($e:expr),+; $body:block) => {
+        if $($e)||+ $body
+    };
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 
