@@ -5,6 +5,16 @@ fn print_vec<V: std::fmt::Debug>(vec: &Vec<V>) {
 ////////// DO NOT CHANGE ABOVE HERE /////////
 
 // TODO: create `graph!()` macro.
+macro_rules! graph {
+    ( $($p:literal -> ( $($c:literal),* );)* ) => {
+        {
+            let mut vec = Vec::new();
+            $( $( vec.push(($p, $c)); )* )*
+
+            vec
+        }
+    };
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 
