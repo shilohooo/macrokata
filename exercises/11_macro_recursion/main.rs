@@ -1,4 +1,21 @@
 // TODO: Create the `curry!()` macro.
+macro_rules! curry {
+    // 跳出递归
+    (_, $block:block) => {$block};
+    // 展开为 move |变量: 变量类型 {
+    //     print_curried_argument(变量);
+    //     move |变量: 变量类型 {
+    //         print_curried_argument(变量);
+    //         // ... 继续递归直到遇到 $block
+    //     }
+    // }
+    (($argident:ident : $argtype:ty) => $(($argidents:ident: $argtypes:ty) =>)* _, $block:block) => {
+        move |$argident: $argtype| {
+            print_curried_argument($argident);
+            curry!($(($argidents: $argtypes) =>)* _, $block)
+        }
+    };
+}
 
 ////////// DO NOT CHANGE BELOW HERE /////////
 
